@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Кофейня "Уютный уголок" — Обновлённая (Dark)</title>
+
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="site">
+        <header class="topbar">
+            <div class="wrap">
+                <div class="brand">
+                    <div class="logo"><i class="fas fa-mug-hot"></i></div>
+                    <div>
+                        <h1>Кофейня «Уютный уголок»</h1>
+                        <p class="tag">Лучший кофе в городе</p>
+                    </div>
+                </div>
+
+                <nav class="contacts">
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Пн–Пт 8:00–22:00</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (123) 456-78-90</span>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <main class="wrap main-grid">
+            <section class="hero card">
+                <div class="hero-inner">
+                    <div class="hero-media">
+                        <img src="https://img.freepik.com/free-photo/interior-shot-cafe-with-chairs-near-bar-with-wooden-tables_181624-1669.jpg?w=1200&q=80&auto=format&fit=crop" alt="Кофейня">
+                    </div>
+                    <div class="hero-info">
+                        <h2>Добро пожаловать в наш уютный уголок</h2>
+                        <p>Авторский кофе, свежая выпечка и спокойная атмосфера для работы и встреч.</p>
+                        <ul class="features">
+                            <li><i class="fas fa-coffee"></i> Более 30 сортов кофе</li>
+                            <li><i class="fas fa-wifi"></i> Быстрый Wi-Fi</li>
+                            <li><i class="fas fa-chair"></i> Бронирование столиков</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="info-cards">
+                <div class="card small">
+                    <h3><i class="fas fa-clock"></i> Часы работы</h3>
+                    <p>Пн–Пт: 8:00–22:00<br>Сб–Вс: 9:00–23:00</p>
+                </div>
+
+                <div class="card small">
+                    <h3><i class="fas fa-map-marker-alt"></i> Адрес</h3>
+                    <p>ул. Кофейная, 15<br>г. Ваш Город</p>
+                </div>
+
+                <div class="card small">
+                    <h3><i class="fas fa-phone"></i> Телефон</h3>
+                    <p>+7 (123) 456-78-90</p>
+                </div>
+            </aside>
+
+            <section class="feedback card" aria-labelledby="feedback-title">
+                <h2 id="feedback-title"><i class="fas fa-comment-dots"></i> Форма обратной связи</h2>
+                <p class="muted">Оставьте отзыв, задайте вопрос или забронируйте столик — сообщение придёт в Telegram.</p>
+
+                <form id="feedbackForm" class="form" autocomplete="on" novalidate>
+                    <div class="row">
+                        <label class="field">
+                            <span>Ваше имя *</span>
+                            <input id="name" name="name" type="text" required maxlength="60" placeholder="Иван Иванов">
+                        </label>
+
+                        <label class="field">
+                            <span>Телефон *</span>
+                            <input id="phone" name="phone" type="tel" required maxlength="30" placeholder="+7 900 123-45-67">
+                        </label>
+                    </div>
+
+                    <label class="field">
+                        <span>Email</span>
+                        <input id="email" name="email" type="email" placeholder="mail@example.com">
+                    </label>
+
+                    <label class="field">
+                        <span>Тип обращения</span>
+                        <select id="type" name="type">
+                            <option value="feedback">Отзыв</option>
+                            <option value="question">Вопрос</option>
+                            <option value="reservation">Бронирование столика</option>
+                            <option value="complaint">Жалоба</option>
+                            <option value="suggestion">Предложение</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Сообщение *</span>
+                        <textarea id="message" name="message" rows="5" required placeholder="Опишите ваш запрос..."></textarea>
+                    </label>
+
+                    <div class="form-actions">
+                        <button id="submitBtn" type="submit" class="btn-primary">
+                            <span id="btnText">Отправить в Telegram</span>
+                            <svg id="btnSpinner" class="spinner" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" fill="none" stroke-width="4" stroke-linecap="round"></circle></svg>
+                        </button>
+                    </div>
+
+                    <div id="messageContainer" role="status" aria-live="polite" class="result"></div>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="wrap footer-inner">
+                <p>© <span id="year"></span> Кофейня «Уютный уголок». Все права защищены.</p>
+                <div class="social">
+                    <a aria-label="Instagram" href="#"><i class="fab fa-instagram"></i></a>
+                    <a aria-label="VK" href="#"><i class="fab fa-vk"></i></a>
+                    <a aria-label="Telegram" href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
